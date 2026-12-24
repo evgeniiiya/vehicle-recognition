@@ -1,0 +1,56 @@
+{
+  "method": "POST",
+  "path": "/forward",
+  "file_field": "image",
+  "samples": [
+    {
+      "image_path_in_snapshot": "images/a4ea2cb0-2de4-4067-a4bf-7f20d12c2dcf_01_1280x960.webp",
+      "true_body_type": "compact",
+      "expected_response": {
+        "body_type": "compact"
+      }
+    },
+    {
+      "image_path_in_snapshot": "images/2b523172-1669-4027-9d7e-36601bbf3cea_01_1280x960.webp",
+      "true_body_type": "convertible",
+      "expected_response": {
+        "body_type": "coupe"
+      }
+    },
+    {
+      "image_path_in_snapshot": "images/be302108-ff12-4ea8-ab1e-70b82f9bf2f8_01_1280x960.webp",
+      "true_body_type": "coupe",
+      "expected_response": {
+        "body_type": "sedan"
+      }
+    },
+    {
+      "image_path_in_snapshot": "images/d64e256c-33e0-4ef1-9b64-f04c9e57a24a_01_1280x960.webp",
+      "true_body_type": "sedan",
+      "expected_response": {
+        "body_type": "station_wagon"
+      }
+    },
+    {
+      "image_path_in_snapshot": "images/0870691f-16d5-4cab-964e-4b2f632218a2_01_1280x960.webp",
+      "true_body_type": "station_wagon",
+      "expected_response": {
+        "body_type": "convertible"
+      }
+    },
+    {
+      "image_path_in_snapshot": "images/daf01a04-bd3f-46db-9a17-11d9e72b4680_01_1280x960.webp",
+      "true_body_type": "suv_pickup",
+      "expected_response": {
+        "body_type": "suv_pickup"
+      }
+    },
+    {
+      "image_path_in_snapshot": "images/f0597706-dbd1-42c4-8813-9f721231569d_01_1280x960.webp",
+      "true_body_type": "van",
+      "expected_response": {
+        "body_type": "van"
+      }
+    }
+  ]
+}
