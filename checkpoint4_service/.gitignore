@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+*.sqlite3
+*.zip
+artifacts/*
+!artifacts/.gitkeep
+!artifacts/resnet18/
+artifacts/resnet18/*
+!artifacts/resnet18/resnet18_encoder.pt
+!artifacts/resnet18/body_type_resnet_logreg.joblib
+!artifacts/resnet18/model_metadata.json
+!artifacts/resnet18/forward_smoke.json

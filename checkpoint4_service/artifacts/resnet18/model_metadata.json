@@ -1,0 +1,38 @@
+{
+  "format_version": 1,
+  "model": "ResNet-18 + LogReg",
+  "encoder_artifact": "resnet18_encoder.pt",
+  "artifact": "body_type_resnet_logreg.joblib",
+  "weights": "IMAGENET1K_V1",
+  "preprocessing": "EXIF transpose, RGB, ResNet18_Weights.IMAGENET1K_V1.transforms()",
+  "embedding_dim": 512,
+  "classes": [
+    "compact",
+    "convertible",
+    "coupe",
+    "sedan",
+    "station_wagon",
+    "suv_pickup",
+    "van"
+  ],
+  "C": 0.1,
+  "validation_macro_f1": 0.33705194047376474,
+  "test_macro_f1": 0.3353804694027275,
+  "test_accuracy": 0.4054441260744986,
+  "python_training": "3.10.12",
+  "dataset": "autoscout24_snapshot_new",
+  "split_manifest_sha256": "4de7f1fe1437e5eee93e878316dbf41b9f966bceec5f096e5a0f0b3b18d56ac9",
+  "dependencies": {
+    "torch": "2.5.1+cu121",
+    "torchvision": "0.20.1+cu121",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pillow": "12.1.1",
+    "scikit-learn": "1.7.2",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "route": "POST /forward",
+  "file_field": "image",
+  "response_field": "body_type"
+}
