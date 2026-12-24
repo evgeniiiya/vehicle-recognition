@@ -38,6 +38,26 @@ services:
         PYTHON_VERSION: ${PYTHON_VERSION:-3.10}
     volumes:
       - ./artifacts/resnet18:/service/artifacts/resnet18:ro
+    environment:
+      TEST_POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    depends_on:
+      test-db:
+        condition: service_healthy
+
+  test-db:
+    profiles: ["test"]
+    image: postgres:16
+    environment:
+      POSTGRES_DB: checkpoint4_tests
+      POSTGRES_USER: car_test
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U car_test -d checkpoint4_tests"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
 
   api:
     image: car-checkpoint4:resnet18
